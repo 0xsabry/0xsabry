@@ -1,11 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/animations/hero-mobile.gif" type="image/gif">
-    <source media="(max-width: 640px)" srcset="assets/images/hero-mobile-static.png" type="image/png">
-    <source srcset="assets/animations/hero-desktop.gif" type="image/gif">
-    <source srcset="assets/images/hero-desktop-static.png" type="image/png">
-    <img src="assets/images/hero-desktop-static.png" width="100%" alt="Mohamed Sabry Hamdan — Cybersecurity, DFIR. Investigate. Analyze. Respond.">
-  </picture>
+  <img src="assets/images/hero-desktop-static.png" width="100%" alt="Mohamed Sabry Hamdan — SOC Analyst L1 Candidate. Investigate. Analyze. Respond.">
 </p>
 
 <p align="center">
