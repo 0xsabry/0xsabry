@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Mohamed Sabry Hamdan</strong> &nbsp;·&nbsp; Aspiring SOC Analyst | Blue Team &amp; Digital Forensics<br/>
+  <strong>Mohamed Sabry Hamdan</strong> &nbsp;·&nbsp; SOC Analyst L1 Candidate | Blue Team &amp; Digital Forensics<br/>
   <sub>Investigate. Analyze. Respond.</sub><br/>
   <sub>I build detection systems that turn raw telemetry into evidence — and evidence into decisions.</sub>
 </p>
@@ -62,7 +62,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 ### CASE 02 — ThreatScopeX
 **Open-source DFIR & threat-detection platform** · `Python` `YARA` `Sigma` `STIX 2.1`
 
-> **Built** — 55+ detection categories, 30 correlation rules, 15 behavioral attack chains and 44 YARA rules, mapped to 50 MITRE ATT&CK techniques across 12 tactics; SigmaHQ corpus synchronization (runtime sync), STIX 2.1 export, forensic artifact parsers and process-graph analysis.
+> **Built** — 57 detection categories, 30 correlation rules, 15 behavioral attack chains and 44 YARA rules, mapped to 50 MITRE ATT&CK techniques across 12 tactics; SigmaHQ corpus synchronization (runtime sync), STIX 2.1 export, forensic artifact parsers and process-graph analysis.
 
 **[Repository →](https://github.com/0xsabry/ThreatScopeX)**
 
@@ -84,7 +84,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 
 | Repository | What it shows |
 | :--- | :--- |
-| [SOC Triage Toolkit](https://github.com/0xsabry/soc-triage-toolkit) | Alert-triage CLI: 29 synthetic events, 6 findings, 13 unit tests, real TShark/Suricata evidence |
+| [SOC Triage Toolkit](https://github.com/0xsabry/soc-triage-toolkit) | Alert-triage CLI: 29 synthetic events, 6 findings, 21 unit tests, real TShark/Suricata evidence |
 | [Detection Rules Lab](https://github.com/0xsabry/detection-rules-lab) | 7 Sigma + 3 YARA rules, 40 labelled fixtures, verified with real sigma-cli and YARA 4.5.0 |
 | [IOC Enrichment Pipeline](https://github.com/0xsabry/ioc-enrichment-pipeline) | Offline IOC extraction/refang, STIX 2.1 + CSV export, 10 unit tests, stix2-validated |
 | [Enterprise Network Hardening](https://github.com/0xsabry/enterprise-network-hardening-traffic-control) | ITI training project (Jul 2026): multi-VLAN, multi-area OSPF, extended ACLs, SSH-only management, five-scenario verification matrix |
