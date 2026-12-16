@@ -37,7 +37,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 
 | Period | Role | Program |
 | :--- | :--- | :--- |
-| 6–16 Dec 2026 · In progress | Strategic Studies and National Security Course | Military Academy for Postgraduate and Strategic Studies |
+| 6–16 Dec 2026 · Completed | Strategic Studies and National Security Course | Military Academy for Postgraduate and Strategic Studies |
 | 2 Oct – 22 Nov 2026 | ITI Universities Pentesting Bootcamp 2026 (Group A) — completed | ITI — CyberTalents |
 | Aug – Sep 2026 | SOC Training Program · FortiSIEM / FortiAnalyzer (60 + 12 hours) | NTI Cybersecurity Academy |
 | Aug 2026 – present | Training & Technical Lead · volunteer | Th3 N3ST |
