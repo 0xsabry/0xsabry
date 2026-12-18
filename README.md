@@ -120,4 +120,3 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 **Based in Egypt — open to SOC Analyst L1, Junior Security Analyst and SOC-track internship roles, including remote roles that accept Egypt-based applicants.** [Download my CV (PDF)](https://mohamed-sabry-hamdan.vercel.app/cv/Mohamed-Sabry-Hamdan-SOC-Analyst-L1-CV.pdf).
 
 [LinkedIn](https://www.linkedin.com/in/mohamed-sabry-hamdan/) &nbsp;·&nbsp; [Portfolio](https://mohamed-sabry-hamdan.vercel.app/)
-
