@@ -86,7 +86,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 | :--- | :--- |
 | [SOC Triage Toolkit](https://github.com/0xsabry/soc-triage-toolkit) | Alert-triage CLI: 29 synthetic events, 6 findings, 21 unit tests, real TShark/Suricata evidence |
 | [Detection Rules Lab](https://github.com/0xsabry/detection-rules-lab) | 7 Sigma + 3 YARA rules, 40 labelled fixtures, verified with real sigma-cli and YARA 4.5.0 |
-| [IOC Enrichment Pipeline](https://github.com/0xsabry/ioc-enrichment-pipeline) | Offline IOC extraction/refang, STIX 2.1 + CSV export, 10 unit tests, stix2-validated |
+| [IOC Enrichment Pipeline](https://github.com/0xsabry/ioc-enrichment-pipeline) | Offline IOC extraction/refang, STIX 2.1 + CSV export, 15 unit tests, stix2-validated |
 | [Enterprise Network Hardening](https://github.com/0xsabry/enterprise-network-hardening-traffic-control) | ITI training project (Jul 2026): multi-VLAN, multi-area OSPF, extended ACLs, SSH-only management, five-scenario verification matrix |
 | [IR Report Generator](https://github.com/0xsabry/IR-Report-Generator) | Zero-dependency browser tool for structured incident reports: timelines, IOCs, chain of custody, ATT&CK mapping |
 | [Portfolio](https://mohamed-sabry-hamdan.vercel.app/) | The same evidence, presented for recruiters |
@@ -120,3 +120,4 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 **Based in Egypt — open to SOC Analyst L1, Junior Security Analyst and SOC-track internship roles, including remote roles that accept Egypt-based applicants.** [Download my CV (PDF)](https://mohamed-sabry-hamdan.vercel.app/cv/Mohamed-Sabry-Hamdan-SOC-Analyst-L1-CV.pdf).
 
 [LinkedIn](https://www.linkedin.com/in/mohamed-sabry-hamdan/) &nbsp;·&nbsp; [Portfolio](https://mohamed-sabry-hamdan.vercel.app/)
+
