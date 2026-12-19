@@ -41,7 +41,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 | 6–16 Dec 2026 · Completed | Strategic Studies and National Security Course | Military Academy for Postgraduate and Strategic Studies |
 | May 2026 – Present | ITI Cyber Security Training Program — four phases: Cybersecurity for Beginners on Mahara-Tech (May–Jun) · Networks Infrastructure Summer Bootcamp (Jul–Sep) · Capture the Flag Bootcamp with CyberTalents (Oct–Dec, completed) · Penetration Testing Program (Jan 2027) | ITI — Mahara-Tech · CyberTalents |
 | Aug – Sep 2026 | SOC Training Program · FortiSIEM / FortiAnalyzer (60 + 12 hours) | NTI Cybersecurity Academy |
-| Aug 2026 – present | Training & Technical Lead · volunteer | Th3 N3ST |
+| Aug 2026 – present | Training & Technical Lead · volunteer — 1st place, IEEE MET CTF at GENESIS (Sep 2026; Web/Forensics/Malware, writeups + technical questioning); BlackHat MEA Qualification CTF 2026 rank #148, 1,500 points | Th3 N3ST |
 | Oct 2025 – Sep 2026 | Cybersecurity Instructor | Zero to Aura |
 | Nov 2025 – Jul 2026 | Forensics Investigator Programme — computer forensics process, disk/file systems, data acquisition, anti-forensics, Windows/Linux/Mac, network, database, malware, web and email forensics, chain of custody, capstone; plus employment skills (freelancing, business English, career mentoring) | DEPI (MCIT) |
 | Nov 2024 – May 2025 | Cyber Security Incident Response Analyst Programme | DEPI (MCIT) |
