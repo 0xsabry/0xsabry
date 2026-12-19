@@ -43,6 +43,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 | Aug – Sep 2026 | SOC Training Program · FortiSIEM / FortiAnalyzer (60 + 12 hours) | NTI Cybersecurity Academy |
 | Aug 2026 – present | Training & Technical Lead · volunteer | Th3 N3ST |
 | Oct 2025 – Sep 2026 | Cybersecurity Instructor | Zero to Aura |
+| Nov 2025 – Jul 2026 | Forensics Investigator Programme — computer forensics process, disk/file systems, data acquisition, anti-forensics, Windows/Linux/Mac, network, database, malware, web and email forensics, chain of custody, capstone; plus employment skills (freelancing, business English, career mentoring) | DEPI (MCIT) |
 | Nov 2024 – May 2025 | Cyber Security Incident Response Analyst Programme | DEPI (MCIT) |
 
 #### Education
