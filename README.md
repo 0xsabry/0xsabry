@@ -50,7 +50,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 #### Education
 
 **BSc Information Technology** · Egyptian E-Learning University (EELU) · 2022 – 2027 · final year
-**GCI World (Data Science)** · additional academic programme, Matsuo-Iwasawa Lab, University of Tokyo (online) · Aug 2026
+**GCI World — Global Consumer Intelligence (AI & Data Science)** · Matsuo-Iwasawa Laboratory, Graduate School of Engineering, University of Tokyo (online, Apr–Aug 2026, final assessment passed): Python, NumPy, Pandas, Matplotlib, supervised/unsupervised learning, model evaluation, feature engineering, SQL, time series, marketing & data science, competition and final assignment
 
 ## 03 · Selected Investigations
 
