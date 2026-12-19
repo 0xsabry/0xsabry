@@ -37,8 +37,9 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 
 | Period | Role | Program |
 | :--- | :--- | :--- |
+| Dec 2026 – Present | AI and Cybersecurity Course · Remote | Military Academy for Postgraduate and Strategic Studies |
 | 6–16 Dec 2026 · Completed | Strategic Studies and National Security Course | Military Academy for Postgraduate and Strategic Studies |
-| 2 Oct – 22 Nov 2026 | ITI Universities Pentesting Bootcamp 2026 (Group A) — completed | ITI — CyberTalents |
+| May 2026 – Present | ITI Cyber Security Training Program — four phases: Cybersecurity for Beginners on Mahara-Tech (May–Jun) · Networks Infrastructure Summer Bootcamp (Jul–Sep) · Capture the Flag Bootcamp with CyberTalents (Oct–Dec, completed) · Penetration Testing Program (Jan 2027) | ITI — Mahara-Tech · CyberTalents |
 | Aug – Sep 2026 | SOC Training Program · FortiSIEM / FortiAnalyzer (60 + 12 hours) | NTI Cybersecurity Academy |
 | Aug 2026 – present | Training & Technical Lead · volunteer | Th3 N3ST |
 | Oct 2025 – Sep 2026 | Cybersecurity Instructor | Zero to Aura |
@@ -105,7 +106,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 | :--- | :--- |
 | **Certification** | Microsoft SC-900 — Security, Compliance & Identity Fundamentals (Aug 2026, Certiport-verified) |
 | **Professional certificate** | Google Cybersecurity Professional Certificate (Coursera, Jun 2025, Credly-verified) |
-| **Selected training** | ITI Pentesting Bootcamp 2026 · NTI SOC Academy · DEPI Incident Response · Cisco SOC · Splunk Security Operations · Palo Alto SecOps Fundamentals · Mahara-Tech Incident Handling · FortiSIEM 7.4 Analyst |
+| **Selected training** | ITI Cyber Security Training Program · NTI SOC Academy · DEPI Incident Response · Cisco SOC · Splunk Security Operations · Palo Alto SecOps Fundamentals · Mahara-Tech Incident Handling · FortiSIEM 7.4 Analyst |
 
 ## 05 · Engineering Philosophy
 
