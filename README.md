@@ -45,6 +45,7 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 | Oct 2025 – Sep 2026 | Cybersecurity Instructor | Zero to Aura |
 | Nov 2025 – Jul 2026 | Forensics Investigator Programme — computer forensics process, disk/file systems, data acquisition, anti-forensics, Windows/Linux/Mac, network, database, malware, web and email forensics, chain of custody, capstone; plus employment skills (freelancing, business English, career mentoring) | DEPI (MCIT) |
 | Nov 2024 – May 2025 | Cyber Security Incident Response Analyst Programme | DEPI (MCIT) |
+| 12–17 Aug 2024 | Cyber Security Course (20 hours) — security awareness, encryption, network security, ethical hacking, vulnerability assessment, threat detection and response | The British University in Egypt (SCE) × IMPACT |
 
 #### Education
 
