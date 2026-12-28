@@ -126,6 +126,52 @@ I'm early in this field and deliberate about how I build it: **labs first, evide
 
 **Automate repetition, investigate exceptions.** Machines should handle the thousandth alert; a human should own the strange one.
 
+## Living Systems — Rust × Python
+
+This profile maintains itself. A Rust generator and a Python feed run daily in GitHub Actions; everything below is generated from live data, in light and dark variants that follow your GitHub theme.
+
+### ♟️ Profile chess — the internet vs Rust
+
+You play White, collectively. Open an issue titled `chess: e2e4` (UCI notation) and the Rust engine replies as Black, updates the board, and closes the issue with the result.
+
+**[▶ Play a move](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+e2e4&body=Replace+e2e4+in+the+title+with+your+move+in+UCI+notation+%28for+example+chess%3A+g1f3%29+and+submit.+The+Rust+engine+replies+as+Black.)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chess-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chess-light.svg" />
+  <img alt="Profile chess board" src="./assets/chess-light.svg" width="100%" />
+</picture>
+
+### Contribution topography
+
+A year of activity as terrain — marching-squares contours over the contribution calendar, computed in Rust.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/topo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/topo-light.svg" />
+  <img alt="Contribution topography" src="./assets/topo-light.svg" width="100%" />
+</picture>
+
+### Contribution city
+
+The same year as a skyline: every day is a building, its height scaled by contributions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/city-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/city-light.svg" />
+  <img alt="Contribution city" src="./assets/city-light.svg" width="100%" />
+</picture>
+
+### Nightwatch SOC feed
+
+Python distils the CISA Known Exploited Vulnerabilities catalog every day; Rust renders it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/soc-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/soc-light.svg" />
+  <img alt="Nightwatch SOC feed" src="./assets/soc-light.svg" width="100%" />
+</picture>
+
 ## 06 · Contact
 
 **Based in Egypt — open to SOC Analyst L1, Junior Security Analyst and SOC-track internship roles, including remote roles that accept Egypt-based applicants.** [Download my CV (PDF)](https://mohamed-sabry-hamdan.vercel.app/cv/Mohamed-Sabry-Hamdan-SOC-Analyst-L1-CV.pdf).
