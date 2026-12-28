@@ -135,6 +135,11 @@ This profile maintains itself. A Rust generator and a Python feed run daily in G
 You play White, collectively. Open an issue titled `chess: e2e4` (UCI notation) and the Rust engine replies as Black, updates the board, and closes the issue with the result.
 
 **[▶ Play a move](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+e2e4&body=Replace+e2e4+in+the+title+with+your+move+in+UCI+notation+%28for+example+chess%3A+g1f3%29+and+submit.+The+Rust+engine+replies+as+Black.)**
+&nbsp;·&nbsp; Opening shortcuts:
+[e4](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+e2e4) ·
+[d4](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+d2d4) ·
+[Nf3](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+g1f3) ·
+[c4](https://github.com/0xsabry/0xsabry/issues/new?title=chess%3A+c2c4)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/chess-dark.svg" />
@@ -162,6 +167,16 @@ The same year as a skyline: every day is a building, its height scaled by contri
   <img alt="Contribution city" src="./assets/city-light.svg" width="100%" />
 </picture>
 
+### Contribution snake
+
+The snake traverses the whole year and eats every active day, then loops. Pure SMIL animation generated in Rust — no JavaScript.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
+  <img alt="Contribution snake" src="./assets/snake-light.svg" width="100%" />
+</picture>
+
 ### Nightwatch SOC feed
 
 Python distils the CISA Known Exploited Vulnerabilities catalog every day; Rust renders it.
@@ -171,6 +186,18 @@ Python distils the CISA Known Exploited Vulnerabilities catalog every day; Rust 
   <source media="(prefers-color-scheme: light)" srcset="./assets/soc-light.svg" />
   <img alt="Nightwatch SOC feed" src="./assets/soc-light.svg" width="100%" />
 </picture>
+
+<details>
+<summary><strong>How does this profile maintain itself?</strong></summary>
+
+<br/>
+
+- **Rust** (`profile-card/`) queries the GitHub GraphQL API and renders every card as a self-contained animated SVG — stats, marching-squares topography, the contribution city and snake, the SOC feed, and the chess board with its engine.
+- **Python** (`scripts/fetch_soc.py`) distils the CISA Known Exploited Vulnerabilities catalog into the data the Rust renderer consumes.
+- **GitHub Actions** regenerates the cards daily at 00:00 UTC and answers chess moves from issues, committing only when something actually changed.
+- Animation is CSS/SMIL inside the SVGs themselves, and every card honours `prefers-reduced-motion`.
+
+</details>
 
 ## 06 · Contact
 
