@@ -1,0 +1,59 @@
+name: Profile chess
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-chess
+  cancel-in-progress: false
+
+jobs:
+  chess-move:
+    # Only react to issues that address the game; leave all others alone.
+    if: startsWith(github.event.issue.title, 'chess:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: profile-card
+
+      - name: Apply move and engine reply (Rust)
+        working-directory: profile-card
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: cargo run --release -- chess-move
+
+      - name: Commit board update if changed
+        run: |
+          if [ -z "$(git status --porcelain -- chess/state.json assets/chess-light.svg assets/chess-dark.svg)" ]; then
+            echo "Board unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chess/state.json assets/chess-light.svg assets/chess-dark.svg
+          git commit -m "Chess: update board"
+          git push
+
+      - name: Comment result and close issue
+        if: hashFiles('chess/result.txt') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file chess/result.txt
+          gh issue close "$ISSUE_NUMBER"
