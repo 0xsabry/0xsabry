@@ -1,5 +1,10 @@
-//! Generates `assets/stats-light.svg` and `assets/stats-dark.svg` for a
-//! GitHub profile README, using only the GitHub GraphQL API.
+//! Generates the living GitHub profile cards in `assets/` (stats,
+//! contribution topography, contribution city, SOC feed, chess board)
+//! from the GitHub GraphQL API, a Python-produced SOC data file, and
+//! Issue-driven chess moves.
+//!
+//! Commands: (none)|stats, all, cards, topo, city, soc, chess-board,
+//! chess-move. With no command it regenerates only the stats cards.
 //!
 //! Environment:
 //!   GITHUB_TOKEN     required, never printed
@@ -17,6 +22,9 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+mod cards;
+mod chess;
+
 const GRAPHQL_URL: &str = "https://api.github.com/graphql";
 const DAY_SECS: i64 = 86_400;
 
@@ -26,6 +34,12 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {
     login
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays { date contributionCount weekday }
+        }
+      }
       commitContributionsByRepository(maxRepositories: 100) {
         contributions(first: 1, orderBy: {field: OCCURRED_AT, direction: DESC}) {
           nodes { occurredAt }
@@ -60,21 +74,31 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {
 "#;
 
 #[derive(Debug, Default, Clone)]
-struct Language {
-    name: String,
-    bytes: u64,
+pub(crate) struct Language {
+    pub(crate) name: String,
+    pub(crate) bytes: u64,
 }
 
 #[derive(Debug, Default, Clone)]
-struct Stats {
-    username: String,
-    commits_12mo: u64,
-    stars: u64,
-    public_repos: u64,
-    merged_prs: u64,
-    languages: Vec<Language>, // top 5, sorted by bytes descending
-    total_language_bytes: u64,
-    latest_commit_date: Option<String>, // YYYY-MM-DD, UTC
+pub(crate) struct Stats {
+    pub(crate) username: String,
+    pub(crate) commits_12mo: u64,
+    pub(crate) stars: u64,
+    pub(crate) public_repos: u64,
+    pub(crate) merged_prs: u64,
+    pub(crate) languages: Vec<Language>, // top 5, sorted by bytes descending
+    pub(crate) total_language_bytes: u64,
+    pub(crate) latest_commit_date: Option<String>, // YYYY-MM-DD, UTC
+    pub(crate) contributions_total: u64,
+    pub(crate) contribution_days: Vec<ContributionDay>,
+}
+
+#[derive(Debug, Default, Clone)]
+pub(crate) struct ContributionDay {
+    pub date: String,
+    pub count: u32,
+    pub week: usize,
+    pub weekday: usize, // 0 = Sunday
 }
 
 #[derive(Debug, Deserialize)]
@@ -99,6 +123,30 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
+    let command = env::args().nth(1).unwrap_or_else(|| "stats".to_string());
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| format!("system clock before Unix epoch: {e}"))?
+        .as_secs() as i64;
+    let today = format_date(now);
+
+    match command.as_str() {
+        "chess-board" => return chess::render_current_board(&today),
+        "chess-move" => return chess::apply_issue_move(&today),
+        "soc" => return cards::write_soc_cards(&today),
+        "stats" | "all" | "cards" | "topo" | "city" => {}
+        other => return Err(format!("unknown command '{other}'")),
+    }
+
+    // Fixture mode for local verification: render topo/city from a JSON
+    // contributions file instead of the GraphQL API.
+    if let Ok(path) = env::var("CONTRIBUTIONS_JSON") {
+        if matches!(command.as_str(), "cards" | "topo" | "city") {
+            let stats = cards::stats_from_contributions_json(&path)?;
+            return cards::write_contribution_cards(&stats, &today, &command);
+        }
+    }
+
     let token = env::var("GITHUB_TOKEN")
         .ok()
         .filter(|t| !t.trim().is_empty())
@@ -108,21 +156,21 @@ fn run() -> Result<(), String> {
         .filter(|u| !u.trim().is_empty())
         .unwrap_or_else(|| "0xsabry".to_string());
 
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_err(|e| format!("system clock before Unix epoch: {e}"))?
-        .as_secs() as i64;
-    let today = format_date(now);
-
     let stats = fetch_stats(&token, &username, now)?;
-    let dir = assets_dir();
-    fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
 
-    for (file, theme) in [("stats-light.svg", Theme::light()), ("stats-dark.svg", Theme::dark())] {
-        let svg = render_svg(&stats, &theme, &today);
-        let path = dir.join(file);
-        fs::write(&path, svg).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
-        println!("wrote {}", path.display());
+    if matches!(command.as_str(), "stats" | "all") {
+        write_stats_cards(&stats, &today)?;
+    }
+    if matches!(command.as_str(), "all" | "cards" | "topo" | "city") {
+        cards::write_contribution_cards(&stats, &today, &command)?;
+    }
+    if command == "all" {
+        // SOC data is produced by scripts/fetch_soc.py; a missing file
+        // must not block the other cards from updating.
+        match cards::write_soc_cards(&today) {
+            Ok(()) => {}
+            Err(err) => eprintln!("profile-card: skipping SOC card: {err}"),
+        }
     }
     println!(
         "@{}: {} commits (12 mo), {} stars, {} public repos, {} merged PRs, latest commit {}",
@@ -136,7 +184,33 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
-fn assets_dir() -> PathBuf {
+fn write_stats_cards(stats: &Stats, today: &str) -> Result<(), String> {
+    for (file, theme) in [("stats-light.svg", Theme::light()), ("stats-dark.svg", Theme::dark())] {
+        write_svg(file, &render_svg(stats, &theme, today))?;
+    }
+    Ok(())
+}
+
+pub(crate) fn write_svg(file: &str, svg: &str) -> Result<(), String> {
+    let dir = assets_dir();
+    fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
+    let path = dir.join(file);
+    fs::write(&path, svg).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+    println!("wrote {}", path.display());
+    Ok(())
+}
+
+/// Repository root relative to the current directory (the generator is
+/// run from `profile-card/` in CI, from the repo root locally).
+pub(crate) fn repo_root() -> PathBuf {
+    if PathBuf::from("../README.md").is_file() {
+        PathBuf::from("..")
+    } else {
+        PathBuf::from(".")
+    }
+}
+
+pub(crate) fn assets_dir() -> PathBuf {
     if let Ok(dir) = env::var("ASSETS_DIR") {
         if !dir.trim().is_empty() {
             return PathBuf::from(dir);
@@ -203,6 +277,9 @@ fn fetch_stats(token: &str, username: &str, now: i64) -> Result<Stats, String> {
         let contributions = &user["contributionsCollection"];
         stats.commits_12mo = get_u64(contributions, "totalCommitContributions");
         stats.latest_commit_date = latest_commit_date(contributions);
+        let calendar = &contributions["contributionCalendar"];
+        stats.contributions_total = get_u64(calendar, "totalContributions");
+        stats.contribution_days = parse_contribution_days(calendar);
         stats.merged_prs = get_u64(&user["pullRequests"], "totalCount");
         stats.public_repos = get_u64(&user["publicRepositories"], "totalCount");
 
@@ -246,6 +323,25 @@ fn fetch_stats(token: &str, username: &str, now: i64) -> Result<Stats, String> {
     all.truncate(5);
     stats.languages = all;
     Ok(stats)
+}
+
+fn parse_contribution_days(calendar: &Value) -> Vec<ContributionDay> {
+    let mut days = Vec::new();
+    if let Some(weeks) = calendar["weeks"].as_array() {
+        for (week, week_value) in weeks.iter().enumerate() {
+            if let Some(entries) = week_value["contributionDays"].as_array() {
+                for entry in entries {
+                    days.push(ContributionDay {
+                        date: get_str(entry, "date").unwrap_or_default().to_string(),
+                        count: get_u64(entry, "contributionCount") as u32,
+                        week,
+                        weekday: get_u64(entry, "weekday") as usize,
+                    });
+                }
+            }
+        }
+    }
+    days
 }
 
 fn latest_commit_date(contributions: &Value) -> Option<String> {
@@ -313,20 +409,20 @@ fn format_datetime(epoch_secs: i64) -> String {
 
 // ---------- SVG rendering ----------
 
-struct Theme {
-    bg: &'static str,
-    border: &'static str,
-    ink: &'static str,
-    muted: &'static str,
-    accent: &'static str,
-    track: &'static str,
+pub(crate) struct Theme {
+    pub(crate) bg: &'static str,
+    pub(crate) border: &'static str,
+    pub(crate) ink: &'static str,
+    pub(crate) muted: &'static str,
+    pub(crate) accent: &'static str,
+    pub(crate) track: &'static str,
     /// Restrained editorial palette for language segments, deliberately
     /// not GitHub's language colours (no neon blue/purple, no glow).
-    palette: [&'static str; 5],
+    pub(crate) palette: [&'static str; 5],
 }
 
 impl Theme {
-    fn light() -> Self {
+    pub(crate) fn light() -> Self {
         Theme {
             bg: "#FAFAF9",
             border: "#E5E5E0",
@@ -337,7 +433,7 @@ impl Theme {
             palette: ["#0F766E", "#475569", "#B45309", "#9A3412", "#4D7C0F"],
         }
     }
-    fn dark() -> Self {
+    pub(crate) fn dark() -> Self {
         Theme {
             bg: "#111315",
             border: "#262A30",
@@ -350,7 +446,7 @@ impl Theme {
     }
 }
 
-const FONT: &str = "-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
+pub(crate) const FONT: &str = "-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
 
 fn render_svg(stats: &Stats, theme: &Theme, today: &str) -> String {
     let mut s = String::with_capacity(4096);
@@ -523,7 +619,7 @@ fn format_percentage(pct: f64) -> String {
     }
 }
 
-fn format_number(value: u64) -> String {
+pub(crate) fn format_number(value: u64) -> String {
     let digits = value.to_string();
     let mut out = String::new();
     for (i, ch) in digits.chars().enumerate() {
@@ -535,7 +631,7 @@ fn format_number(value: u64) -> String {
     out
 }
 
-fn truncate(text: &str, max_chars: usize) -> String {
+pub(crate) fn truncate(text: &str, max_chars: usize) -> String {
     if text.chars().count() <= max_chars {
         text.to_string()
     } else {
@@ -544,21 +640,21 @@ fn truncate(text: &str, max_chars: usize) -> String {
     }
 }
 
-fn text(x: f64, y: f64, size: f64, weight: u32, fill: &str, anchor: &str, content: &str) -> String {
+pub(crate) fn text(x: f64, y: f64, size: f64, weight: u32, fill: &str, anchor: &str, content: &str) -> String {
     format!(
         "  <text x=\"{x:.0}\" y=\"{y:.0}\" font-family=\"{FONT}\" font-size=\"{size}\" font-weight=\"{weight}\" fill=\"{fill}\" text-anchor=\"{anchor}\">{}</text>\n",
         escape_xml(content)
     )
 }
 
-fn label_text(x: f64, y: f64, fill: &str, content: &str) -> String {
+pub(crate) fn label_text(x: f64, y: f64, fill: &str, content: &str) -> String {
     format!(
         "  <text x=\"{x:.0}\" y=\"{y:.0}\" font-family=\"{FONT}\" font-size=\"10.5\" font-weight=\"600\" letter-spacing=\"1.2\" fill=\"{fill}\">{}</text>\n",
         escape_xml(content)
     )
 }
 
-fn escape_xml(text: &str) -> String {
+pub(crate) fn escape_xml(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for ch in text.chars() {
         match ch {
@@ -593,6 +689,7 @@ mod tests {
             ],
             total_language_bytes: 1000,
             latest_commit_date: Some("2026-12-19".into()),
+            ..Stats::default()
         }
     }
 
