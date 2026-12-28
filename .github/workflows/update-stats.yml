@@ -45,7 +45,7 @@ jobs:
 
       - name: Commit updated cards if changed
         run: |
-          CARDS="assets/stats-light.svg assets/stats-dark.svg assets/topo-light.svg assets/topo-dark.svg assets/city-light.svg assets/city-dark.svg assets/soc-light.svg assets/soc-dark.svg"
+          CARDS="assets/stats-light.svg assets/stats-dark.svg assets/topo-light.svg assets/topo-dark.svg assets/city-light.svg assets/city-dark.svg assets/soc-light.svg assets/soc-dark.svg assets/snake-light.svg assets/snake-dark.svg"
           if [ -z "$(git status --porcelain -- $CARDS)" ]; then
             echo "Profile cards unchanged; nothing to commit."
             exit 0
