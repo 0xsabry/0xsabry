@@ -8,7 +8,7 @@
   <text x="32" y="122" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">COMMITS · 12 MO</text>
   <text x="196" y="102" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="27" font-weight="650" fill="#18181B" text-anchor="start">3</text>
   <text x="196" y="122" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">STARS</text>
-  <text x="32" y="160" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="27" font-weight="650" fill="#18181B" text-anchor="start">17</text>
+  <text x="32" y="160" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="27" font-weight="650" fill="#18181B" text-anchor="start">18</text>
   <text x="32" y="180" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">PUBLIC REPOS</text>
   <text x="196" y="160" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="27" font-weight="650" fill="#18181B" text-anchor="start">39</text>
   <text x="196" y="180" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">MERGED PRS</text>
@@ -17,27 +17,27 @@
   <clipPath id="bar"><rect x="416" y="98" width="352" height="10" rx="5"/></clipPath>
   <g clip-path="url(#bar)">
     <rect x="416" y="98" width="352" height="10" fill="#E7E5E0"/>
-    <rect x="416.00" y="98" width="265.86" height="10" fill="#0F766E"/>
-    <rect x="681.86" y="98" width="57.90" height="10" fill="#475569"/>
-    <rect x="739.76" y="98" width="8.71" height="10" fill="#B45309"/>
-    <rect x="748.47" y="98" width="8.59" height="10" fill="#9A3412"/>
-    <rect x="757.06" y="98" width="4.12" height="10" fill="#4D7C0F"/>
+    <rect x="416.00" y="98" width="259.33" height="10" fill="#0F766E"/>
+    <rect x="675.33" y="98" width="55.80" height="10" fill="#475569"/>
+    <rect x="731.13" y="98" width="12.67" height="10" fill="#B45309"/>
+    <rect x="743.80" y="98" width="8.39" height="10" fill="#9A3412"/>
+    <rect x="752.19" y="98" width="8.28" height="10" fill="#4D7C0F"/>
   </g>
   <circle cx="420" cy="130" r="4" fill="#0F766E"/>
   <text x="432" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">Python</text>
-  <text x="584" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">75.5%</text>
+  <text x="584" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">73.7%</text>
   <circle cx="604" cy="130" r="4" fill="#475569"/>
   <text x="616" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">HTML</text>
-  <text x="768" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">16.4%</text>
+  <text x="768" y="134" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">15.9%</text>
   <circle cx="420" cy="154" r="4" fill="#B45309"/>
-  <text x="432" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">JavaScript</text>
-  <text x="584" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">2.5%</text>
+  <text x="432" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">Rust</text>
+  <text x="584" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">3.6%</text>
   <circle cx="604" cy="154" r="4" fill="#9A3412"/>
-  <text x="616" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">CSS</text>
+  <text x="616" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">JavaScript</text>
   <text x="768" y="158" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">2.4%</text>
   <circle cx="420" cy="178" r="4" fill="#4D7C0F"/>
-  <text x="432" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">YARA</text>
-  <text x="584" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">1.2%</text>
+  <text x="432" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#18181B" text-anchor="start">CSS</text>
+  <text x="584" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="end">2.4%</text>
   <line x1="32" y1="192" x2="768" y2="192" stroke="#E5E5E0"/>
   <text x="32" y="209" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Generated in Rust • Last updated 2026-12-28</text>
   <text x="768" y="209" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="end">Latest commit 2026-12-28</text>
