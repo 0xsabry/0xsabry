@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="Profile chess board">
+  <title>Profile chess — the internet vs Rust</title>
+  <rect x="0.5" y="0.5" width="799" height="519" rx="12" fill="#111315" stroke="#262A30"/>
+  <rect x="32" y="431" width="57" height="57" fill="#2A333C"/>
+  <text x="36" y="445" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">1</text>
+  <text x="77" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">a</text>
+  <text x="60" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♖</text>
+  <rect x="89" y="431" width="57" height="57" fill="#4B5866"/>
+  <text x="134" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">b</text>
+  <text x="118" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♘</text>
+  <rect x="146" y="431" width="57" height="57" fill="#2A333C"/>
+  <text x="191" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">c</text>
+  <text x="174" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♗</text>
+  <rect x="203" y="431" width="57" height="57" fill="#4B5866"/>
+  <text x="248" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">d</text>
+  <text x="232" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♕</text>
+  <rect x="260" y="431" width="57" height="57" fill="#2A333C"/>
+  <text x="305" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">e</text>
+  <text x="288" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♔</text>
+  <rect x="317" y="431" width="57" height="57" fill="#4B5866"/>
+  <text x="362" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">f</text>
+  <text x="346" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♗</text>
+  <rect x="374" y="431" width="57" height="57" fill="#2A333C"/>
+  <text x="419" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">g</text>
+  <text x="402" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♘</text>
+  <rect x="431" y="431" width="57" height="57" fill="#4B5866"/>
+  <text x="476" y="483" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">h</text>
+  <text x="460" y="474" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♖</text>
+  <rect x="32" y="374" width="57" height="57" fill="#4B5866"/>
+  <text x="36" y="388" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">2</text>
+  <text x="60" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="89" y="374" width="57" height="57" fill="#2A333C"/>
+  <text x="118" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="146" y="374" width="57" height="57" fill="#4B5866"/>
+  <text x="174" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="203" y="374" width="57" height="57" fill="#2A333C"/>
+  <text x="232" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="260" y="374" width="57" height="57" fill="#4B5866"/>
+  <text x="288" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="317" y="374" width="57" height="57" fill="#2A333C"/>
+  <text x="346" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="374" y="374" width="57" height="57" fill="#4B5866"/>
+  <text x="402" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="431" y="374" width="57" height="57" fill="#2A333C"/>
+  <text x="460" y="418" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#FAFAF9" stroke="#18181B" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♙</text>
+  <rect x="32" y="317" width="57" height="57" fill="#2A333C"/>
+  <text x="36" y="331" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">3</text>
+  <rect x="89" y="317" width="57" height="57" fill="#4B5866"/>
+  <rect x="146" y="317" width="57" height="57" fill="#2A333C"/>
+  <rect x="203" y="317" width="57" height="57" fill="#4B5866"/>
+  <rect x="260" y="317" width="57" height="57" fill="#2A333C"/>
+  <rect x="317" y="317" width="57" height="57" fill="#4B5866"/>
+  <rect x="374" y="317" width="57" height="57" fill="#2A333C"/>
+  <rect x="431" y="317" width="57" height="57" fill="#4B5866"/>
+  <rect x="32" y="260" width="57" height="57" fill="#4B5866"/>
+  <text x="36" y="274" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">4</text>
+  <rect x="89" y="260" width="57" height="57" fill="#2A333C"/>
+  <rect x="146" y="260" width="57" height="57" fill="#4B5866"/>
+  <rect x="203" y="260" width="57" height="57" fill="#2A333C"/>
+  <rect x="260" y="260" width="57" height="57" fill="#4B5866"/>
+  <rect x="317" y="260" width="57" height="57" fill="#2A333C"/>
+  <rect x="374" y="260" width="57" height="57" fill="#4B5866"/>
+  <rect x="431" y="260" width="57" height="57" fill="#2A333C"/>
+  <rect x="32" y="203" width="57" height="57" fill="#2A333C"/>
+  <text x="36" y="217" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">5</text>
+  <rect x="89" y="203" width="57" height="57" fill="#4B5866"/>
+  <rect x="146" y="203" width="57" height="57" fill="#2A333C"/>
+  <rect x="203" y="203" width="57" height="57" fill="#4B5866"/>
+  <rect x="260" y="203" width="57" height="57" fill="#2A333C"/>
+  <rect x="317" y="203" width="57" height="57" fill="#4B5866"/>
+  <rect x="374" y="203" width="57" height="57" fill="#2A333C"/>
+  <rect x="431" y="203" width="57" height="57" fill="#4B5866"/>
+  <rect x="32" y="146" width="57" height="57" fill="#4B5866"/>
+  <text x="36" y="160" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">6</text>
+  <rect x="89" y="146" width="57" height="57" fill="#2A333C"/>
+  <rect x="146" y="146" width="57" height="57" fill="#4B5866"/>
+  <rect x="203" y="146" width="57" height="57" fill="#2A333C"/>
+  <rect x="260" y="146" width="57" height="57" fill="#4B5866"/>
+  <rect x="317" y="146" width="57" height="57" fill="#2A333C"/>
+  <rect x="374" y="146" width="57" height="57" fill="#4B5866"/>
+  <rect x="431" y="146" width="57" height="57" fill="#2A333C"/>
+  <rect x="32" y="89" width="57" height="57" fill="#2A333C"/>
+  <text x="36" y="103" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">7</text>
+  <text x="60" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="89" y="89" width="57" height="57" fill="#4B5866"/>
+  <text x="118" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="146" y="89" width="57" height="57" fill="#2A333C"/>
+  <text x="174" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="203" y="89" width="57" height="57" fill="#4B5866"/>
+  <text x="232" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="260" y="89" width="57" height="57" fill="#2A333C"/>
+  <text x="288" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="317" y="89" width="57" height="57" fill="#4B5866"/>
+  <text x="346" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="374" y="89" width="57" height="57" fill="#2A333C"/>
+  <text x="402" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="431" y="89" width="57" height="57" fill="#4B5866"/>
+  <text x="460" y="132" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♟</text>
+  <rect x="32" y="32" width="57" height="57" fill="#4B5866"/>
+  <text x="36" y="46" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8" text-anchor="start">8</text>
+  <text x="60" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♜</text>
+  <rect x="89" y="32" width="57" height="57" fill="#2A333C"/>
+  <text x="118" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♞</text>
+  <rect x="146" y="32" width="57" height="57" fill="#4B5866"/>
+  <text x="174" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♝</text>
+  <rect x="203" y="32" width="57" height="57" fill="#2A333C"/>
+  <text x="232" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♛</text>
+  <rect x="260" y="32" width="57" height="57" fill="#4B5866"/>
+  <text x="288" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♚</text>
+  <rect x="317" y="32" width="57" height="57" fill="#2A333C"/>
+  <text x="346" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♝</text>
+  <rect x="374" y="32" width="57" height="57" fill="#4B5866"/>
+  <text x="402" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♞</text>
+  <rect x="431" y="32" width="57" height="57" fill="#2A333C"/>
+  <text x="460" y="76" font-family="'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif" font-size="42" fill="#0B0D0F" stroke="#94A3B8" stroke-width="0.8" paint-order="stroke" text-anchor="middle">♜</text>
+  <rect x="32" y="32" width="456" height="456" fill="none" stroke="#262A30"/>
+  <rect x="524" y="28" width="28" height="3" rx="1.5" fill="#2DD4BF"/>
+  <text x="524" y="56" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#F4F4F5" text-anchor="start">Profile chess</text>
+  <text x="524" y="78" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">The internet (White) vs Rust (Black)</text>
+  <text x="524" y="112" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2DD4BF" text-anchor="start">White to move — open an issue</text>
+  <text x="524" y="131" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2DD4BF" text-anchor="start">titled chess: e2e4</text>
+  <text x="524" y="160" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">RECENT MOVES</text>
+  <text x="524" y="182" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">No moves yet — be the first.</text>
+  <text x="524" y="362" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">HOW TO PLAY</text>
+  <text x="524" y="384" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">Open an issue titled</text>
+  <text x="524" y="403" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">chess: e2e4  (UCI notation)</text>
+  <text x="524" y="422" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">Promotion: chess: e7e8q</text>
+  <text x="524" y="441" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">Castling: chess: e1g1</text>
+  <text x="524" y="460" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">Rust replies as Black.</text>
+  <text x="524" y="488" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">Generated in Rust • 2026-12-28</text>
+</svg>

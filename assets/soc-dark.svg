@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-label="Nightwatch SOC feed">
+  <title>Nightwatch SOC feed</title>
+  <rect x="0.5" y="0.5" width="799" height="279" rx="12" fill="#111315" stroke="#262A30"/>
+  <rect x="32" y="24" width="28" height="3" rx="1.5" fill="#2DD4BF"/>
+  <text x="32" y="52" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#F4F4F5" text-anchor="start">Nightwatch · SOC feed</text>
+  <text x="768" y="52" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="end">CISA Known Exploited Vulnerabilities</text>
+  <text x="32" y="96" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="650" fill="#2DD4BF" text-anchor="start">1,870</text>
+  <text x="32" y="116" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">KEV CATALOG</text>
+  <text x="216" y="96" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="650" fill="#F4F4F5" text-anchor="start">9</text>
+  <text x="216" y="116" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">ADDED · 7 DAYS</text>
+  <text x="400" y="96" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="650" fill="#F4F4F5" text-anchor="start">9</text>
+  <text x="400" y="116" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">DUE · 7 DAYS</text>
+  <text x="584" y="96" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="650" fill="#F4F4F5" text-anchor="start">366</text>
+  <text x="584" y="116" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">RANSOMWARE-LINKED</text>
+  <line x1="32" y1="132" x2="768" y2="132" stroke="#262A30"/>
+  <text x="32" y="150" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">LATEST ADDITIONS</text>
+  <text x="560" y="150" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#94A3B8">ADDED</text>
+  <text x="768" y="150" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8" text-anchor="end">DUE</text>
+  <text x="32" y="174" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="start">CVE-2026-155261</text>
+  <text x="196" y="174" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">Rocket Software — Rocket Terminal Emulator</text>
+  <text x="560" y="174" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">2026-12-28</text>
+  <text x="768" y="174" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="end">2026-12-31</text>
+  <text x="32" y="197" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="start">CVE-2026-152654</text>
+  <text x="196" y="197" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">SonicWall — SMA1000 Appliances</text>
+  <text x="560" y="197" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">2026-12-28</text>
+  <text x="768" y="197" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="end">2026-12-31</text>
+  <text x="32" y="220" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="start">CVE-2026-139968</text>
+  <text x="196" y="220" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">Six Apart — Movable Type</text>
+  <text x="560" y="220" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">2026-12-28</text>
+  <text x="768" y="220" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="end">2026-12-31</text>
+  <text x="32" y="243" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="start">CVE-2026-156442</text>
+  <text x="196" y="243" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">Quantum — CatDV</text>
+  <text x="560" y="243" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start">2026-12-23</text>
+  <text x="768" y="243" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="end">2026-12-26</text>
+  <line x1="32" y1="252" x2="768" y2="252" stroke="#262A30"/>
+  <text x="32" y="269" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">Python fetches • Rust renders • Last updated 2026-12-28</text>
+  <text x="768" y="269" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="end">Catalog as of 2026-12-29</text>
+</svg>
