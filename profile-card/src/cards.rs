@@ -2,8 +2,8 @@
 //! All three share the stats card's calm editorial theme.
 
 use crate::{
-    escape_xml, format_number, label_text, repo_root, text, write_svg, ContributionDay, Stats,
-    Theme,
+    anim_style, escape_xml, format_number, label_text, repo_root, text, write_svg,
+    ContributionDay, Stats, Theme,
 };
 use serde::Deserialize;
 use std::env;
@@ -12,15 +12,18 @@ use std::fs;
 // ---------- shared ----------
 
 fn header(s: &mut String, theme: &Theme, title: &str, right: &str) {
+    s.push_str("  <g class=\"rise\">\n");
     s.push_str(&format!(
         "  <rect x=\"32\" y=\"24\" width=\"28\" height=\"3\" rx=\"1.5\" fill=\"{}\"/>\n",
         theme.accent
     ));
     s.push_str(&text(32.0, 52.0, 19.0, 650, theme.ink, "start", title));
     s.push_str(&text(768.0, 52.0, 12.5, 400, theme.muted, "end", right));
+    s.push_str("  </g>\n");
 }
 
 fn footer(s: &mut String, theme: &Theme, height: f64, left: &str, right: &str) {
+    s.push_str("  <g class=\"rise\" style=\"animation-delay:600ms\">\n");
     s.push_str(&format!(
         "  <line x1=\"32\" y1=\"{:.0}\" x2=\"768\" y2=\"{:.0}\" stroke=\"{}\"/>\n",
         height - 28.0,
@@ -29,6 +32,7 @@ fn footer(s: &mut String, theme: &Theme, height: f64, left: &str, right: &str) {
     ));
     s.push_str(&text(32.0, height - 11.0, 11.0, 400, theme.muted, "start", left));
     s.push_str(&text(768.0, height - 11.0, 11.0, 400, theme.muted, "end", right));
+    s.push_str("  </g>\n");
 }
 
 fn frame(theme: &Theme, height: u32, label: &str) -> String {
@@ -39,7 +43,7 @@ fn frame(theme: &Theme, height: u32, label: &str) -> String {
         height - 1,
         theme.bg,
         theme.border
-    )
+    ) + anim_style()
 }
 
 const MONTHS: [&str; 12] = [
@@ -79,6 +83,8 @@ pub(crate) fn write_contribution_cards(
     if matches!(command, "all" | "cards" | "city") {
         write_svg("city-light.svg", &render_city(stats, &Theme::light(), today))?;
         write_svg("city-dark.svg", &render_city(stats, &Theme::dark(), today))?;
+        write_svg("snake-light.svg", &render_snake(stats, &Theme::light(), today))?;
+        write_svg("snake-dark.svg", &render_snake(stats, &Theme::dark(), today))?;
     }
     Ok(())
 }
@@ -261,7 +267,7 @@ pub(crate) fn render_topo(stats: &Stats, theme: &Theme, today: &str) -> String {
             let path = contour_path(&smoothed, max_v * frac, &map);
             if !path.is_empty() {
                 s.push_str(&format!(
-                    "  <path d=\"{path}\" fill=\"none\" stroke=\"{}\" stroke-opacity=\"{:.2}\" stroke-width=\"{}\"/>\n",
+                    "  <path class=\"flow\" d=\"{path}\" fill=\"none\" stroke=\"{}\" stroke-opacity=\"{:.2}\" stroke-width=\"{}\"/>\n",
                     theme.accent,
                     0.22 + 0.13 * i as f64,
                     if i >= 4 { 1.4 } else { 1.0 }
@@ -293,6 +299,13 @@ pub(crate) fn render_topo(stats: &Stats, theme: &Theme, today: &str) -> String {
         }
     }
 
+    if let Some(day) = days.iter().max_by_key(|d| d.count).filter(|d| d.count > 0) {
+        let (x, y) = map(day.week as f64, day.weekday as f64);
+        s.push_str(&format!(
+            "  <circle cx=\"{x:.1}\" cy=\"{y:.1}\" r=\"5\" fill=\"none\" stroke=\"{}\" stroke-width=\"1.5\"><animate attributeName=\"r\" values=\"5;15\" dur=\"2.2s\" repeatCount=\"indefinite\"/><animate attributeName=\"stroke-opacity\" values=\"0.8;0\" dur=\"2.2s\" repeatCount=\"indefinite\"/></circle>\n",
+            theme.accent
+        ));
+    }
     let peak = days.iter().max_by_key(|d| d.count);
     let peak_text = match peak {
         Some(day) if day.count > 0 => format!("Peak {} · {}", day.count, day.date),
@@ -368,6 +381,10 @@ pub(crate) fn render_city(stats: &Stats, theme: &Theme, today: &str) -> String {
             4.0 + (day.count as f64).sqrt() * 8.5
         };
         let top_y = base - h;
+        s.push_str(&format!(
+            "  <g class=\"rise\" style=\"animation-delay:{}ms\">\n",
+            day.week * 14 + day.weekday * 40
+        ));
         // side face
         s.push_str(&format!(
             "  <polygon points=\"{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} {:.1},{:.1}\" fill=\"{side}\"/>\n",
@@ -382,6 +399,7 @@ pub(crate) fn render_city(stats: &Stats, theme: &Theme, today: &str) -> String {
             "  <polygon points=\"{:.1},{:.1} {:.1},{:.1} {:.1},{:.1} {:.1},{:.1}\" fill=\"{top}\"/>\n",
             x, top_y, x + dx, top_y + dy, x + w + dx, top_y + dy, x + w, top_y
         ));
+        s.push_str("  </g>\n");
     }
 
     let mut last_label_x = f64::MIN;
@@ -446,6 +464,10 @@ pub(crate) fn write_soc_cards(today: &str) -> Result<(), String> {
 pub(crate) fn render_soc(data: &SocData, theme: &Theme, today: &str) -> String {
     let mut s = frame(theme, 280, "Nightwatch SOC feed");
     header(&mut s, theme, "Nightwatch · SOC feed", "CISA Known Exploited Vulnerabilities");
+    s.push_str(&format!(
+        "  <circle class=\"blink\" cx=\"262\" cy=\"46\" r=\"4\" fill=\"{}\"/>\n",
+        theme.accent
+    ));
 
     let kpis: [(&str, u64, bool); 4] = [
         ("KEV CATALOG", data.catalog_total, true),
@@ -456,8 +478,13 @@ pub(crate) fn render_soc(data: &SocData, theme: &Theme, today: &str) -> String {
     for (i, (label, value, accent)) in kpis.iter().enumerate() {
         let x = 32.0 + i as f64 * 184.0;
         let color = if *accent { theme.accent } else { theme.ink };
+        s.push_str(&format!(
+            "  <g class=\"rise\" style=\"animation-delay:{}ms\">\n",
+            120 + i * 110
+        ));
         s.push_str(&text(x, 96.0, 26.0, 650, color, "start", &format_number(*value)));
         s.push_str(&label_text(x, 116.0, theme.muted, label));
+        s.push_str("  </g>\n");
     }
 
     s.push_str(&format!(
@@ -471,11 +498,16 @@ pub(crate) fn render_soc(data: &SocData, theme: &Theme, today: &str) -> String {
 
     for (i, entry) in data.latest.iter().take(4).enumerate() {
         let y = 174.0 + i as f64 * 23.0;
+        s.push_str(&format!(
+            "  <g class=\"rise\" style=\"animation-delay:{}ms\">\n",
+            450 + i * 130
+        ));
         s.push_str(&text(32.0, y, 12.5, 600, theme.accent, "start", &entry.cve));
         let what = crate::truncate(&format!("{} — {}", entry.vendor, entry.product), 44);
         s.push_str(&text(196.0, y, 12.5, 400, theme.ink, "start", &what));
         s.push_str(&text(560.0, y, 12.5, 400, theme.muted, "start", &entry.added));
         s.push_str(&text(768.0, y, 12.5, 400, theme.muted, "end", &entry.due));
+        s.push_str("  </g>\n");
     }
     if data.latest.is_empty() {
         s.push_str(&text(32.0, 174.0, 12.5, 400, theme.muted, "start", "No recent KEV additions"));
@@ -487,6 +519,138 @@ pub(crate) fn render_soc(data: &SocData, theme: &Theme, today: &str) -> String {
         280.0,
         &format!("Python fetches • Rust renders • Last updated {today}"),
         &format!("Catalog as of {}", data.generated_at),
+    );
+    s.push_str("</svg>\n");
+    s
+}
+
+
+// ---------- contribution snake (SMIL animation) ----------
+
+/// A snake that traverses the contribution calendar in serpentine
+/// order, eating every active day, then loops. Pure SMIL: GitHub
+/// README images run it without JavaScript.
+pub(crate) fn render_snake(stats: &Stats, theme: &Theme, today: &str) -> String {
+    let days = &stats.contribution_days;
+    let weeks = week_count(days).max(2);
+    let dark = theme.bg == "#111315";
+    let (x0, y0, step) = (56.0, 84.0, 13.0);
+    let centre = |week: usize, weekday: usize| (x0 + week as f64 * step, y0 + weekday as f64 * step);
+
+    // Serpentine visiting order: down even weeks, up odd weeks.
+    let mut order: Vec<(usize, usize)> = Vec::new();
+    for week in 0..weeks {
+        if week % 2 == 0 {
+            for weekday in 0..7 {
+                order.push((week, weekday));
+            }
+        } else {
+            for weekday in (0..7).rev() {
+                order.push((week, weekday));
+            }
+        }
+    }
+    let total_cells = order.len().max(1) as f64;
+    let arrival = |week: usize, weekday: usize| -> f64 {
+        order
+            .iter()
+            .position(|&cell| cell == (week, weekday))
+            .unwrap_or(0) as f64
+            / total_cells
+    };
+    let path: Vec<String> = order
+        .iter()
+        .map(|&(week, weekday)| {
+            let (x, y) = centre(week, weekday);
+            format!("{x:.0} {y:.0}")
+        })
+        .collect();
+    let path = format!("M{}", path.join("L"));
+    const DUR: f64 = 26.0;
+
+    let mut s = frame(theme, 240, "Contribution snake");
+    header(
+        &mut s,
+        theme,
+        "Contribution snake",
+        &format!("@{} · last 12 months", stats.username),
+    );
+
+    let bucket_fill = |count: u32| -> &str {
+        if dark {
+            match count {
+                0 => "#1E242B",
+                1..=2 => "#134E4A",
+                3..=5 => "#0F766E",
+                6..=10 => "#14B8A6",
+                _ => "#2DD4BF",
+            }
+        } else {
+            match count {
+                0 => "#E7E5E0",
+                1..=2 => "#99C9BE",
+                3..=5 => "#5B8A7F",
+                6..=10 => "#0F766E",
+                _ => "#115E59",
+            }
+        }
+    };
+
+    for day in days {
+        let (cx, cy) = centre(day.week, day.weekday);
+        if day.count == 0 {
+            s.push_str(&format!(
+                "  <rect x=\"{:.1}\" y=\"{:.1}\" width=\"9\" height=\"9\" rx=\"2\" fill=\"{}\"/>\n",
+                cx - 4.5,
+                cy - 4.5,
+                bucket_fill(0)
+            ));
+        } else {
+            let f = arrival(day.week, day.weekday);
+            let eaten = (f + 0.008).min(0.995);
+            s.push_str(&format!(
+                "  <rect x=\"{:.1}\" y=\"{:.1}\" width=\"9\" height=\"9\" rx=\"2\" fill=\"{}\"><animate attributeName=\"opacity\" values=\"1;1;0.15;0.15\" keyTimes=\"0;{f:.4};{eaten:.4};1\" dur=\"{DUR}s\" repeatCount=\"indefinite\"/></rect>\n",
+                cx - 4.5,
+                cy - 4.5,
+                bucket_fill(day.count)
+            ));
+        }
+    }
+
+    // Snake body: trailing segments follow the head along the same path.
+    let segment_colors: [&str; 6] = if dark {
+        ["#2DD4BF", "#14B8A6", "#0D9488", "#0F766E", "#115E59", "#134E4A"]
+    } else {
+        ["#0F766E", "#12836F", "#2A9D8F", "#5B8A7F", "#7FA89C", "#99C9BE"]
+    };
+    for (i, color) in segment_colors.iter().enumerate().rev() {
+        let r = 5.6 - i as f64 * 0.45;
+        s.push_str(&format!(
+            "  <circle r=\"{r:.1}\" fill=\"{color}\"><animateMotion dur=\"{DUR}s\" begin=\"-{:.2}s\" repeatCount=\"indefinite\" path=\"{path}\"/></circle>\n",
+            i as f64 * 0.16
+        ));
+    }
+
+    let mut last_label_x = f64::MIN;
+    for day in days.iter().filter(|d| d.date.ends_with("-01")) {
+        let (x, _) = centre(day.week, 0);
+        if x - last_label_x >= 36.0 {
+            if let Some(label) = month_label(&day.date) {
+                s.push_str(&text(x, 192.0, 10.0, 400, theme.muted, "middle", label));
+                last_label_x = x;
+            }
+        }
+    }
+
+    footer(
+        &mut s,
+        theme,
+        240.0,
+        &format!(
+            "Generated in Rust • Last updated {today} • {} contributions",
+            format_number(stats.contributions_total)
+        ),
+        "The snake eats every active day, then loops",
     );
     s.push_str("</svg>\n");
     s
@@ -521,11 +685,21 @@ mod tests {
         for theme in [Theme::light(), Theme::dark()] {
             let topo = render_topo(&sample_stats(), &theme, "2026-12-28");
             assert!(topo.contains("viewBox=\"0 0 800 300\""));
-            assert!(topo.contains("<path d=\"M"));
+            assert!(topo.contains("<path class=\"flow\" d=\"M"));
             assert!(topo.contains("290 contributions"));
             let city = render_city(&sample_stats(), &theme, "2026-12-28");
             assert!(city.contains("viewBox=\"0 0 800 300\""));
             assert!(city.matches("<polygon").count() > 300);
+        }
+    }
+
+    #[test]
+    fn snake_is_animated() {
+        for theme in [Theme::light(), Theme::dark()] {
+            let svg = render_snake(&sample_stats(), &theme, "2026-12-28");
+            assert!(svg.contains("viewBox=\"0 0 800 240\""));
+            assert!(svg.contains("animateMotion"));
+            assert!(svg.contains("prefers-reduced-motion"));
         }
     }
 

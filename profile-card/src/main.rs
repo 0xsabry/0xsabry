@@ -448,6 +448,25 @@ impl Theme {
 
 pub(crate) const FONT: &str = "-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
 
+/// CSS animations embedded in every SVG. GitHub serves README images
+/// without JavaScript, but CSS/SMIL animation inside the SVG itself
+/// runs. All motion is disabled for prefers-reduced-motion.
+pub(crate) fn anim_style() -> &'static str {
+    "<style>\
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}\
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}\
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}\
+@keyframes flow{to{stroke-dashoffset:-20}}\
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}\
+.rise{animation:rise .7s cubic-bezier(.22,.8,.32,1) both}\
+.growx{transform-box:fill-box;transform-origin:left center;animation:growx 1.1s cubic-bezier(.22,.8,.32,1) both}\
+.pulse{animation:pulse 2.2s ease-in-out infinite}\
+.blink{animation:blink 1.6s ease-in-out infinite}\
+.flow{stroke-dasharray:5 5;animation:flow 1.4s linear infinite}\
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}\
+</style>\n"
+}
+
 fn render_svg(stats: &Stats, theme: &Theme, today: &str) -> String {
     let mut s = String::with_capacity(4096);
     let username = escape_xml(&stats.username);
@@ -460,7 +479,9 @@ fn render_svg(stats: &Stats, theme: &Theme, today: &str) -> String {
         theme.bg, theme.border
     ));
 
+    s.push_str(anim_style());
     // Header
+    s.push_str("  <g class=\"rise\">\n");
     s.push_str(&format!(
         "  <rect x=\"32\" y=\"28\" width=\"28\" height=\"3\" rx=\"1.5\" fill=\"{}\"/>\n",
         theme.accent
@@ -475,6 +496,7 @@ fn render_svg(stats: &Stats, theme: &Theme, today: &str) -> String {
         "end",
         &format!("@{}", stats.username),
     ));
+    s.push_str("  </g>\n");
 
     // Left column: 2x2 metric grid
     let metrics: [(&str, u64, bool); 4] = [
@@ -487,8 +509,13 @@ fn render_svg(stats: &Stats, theme: &Theme, today: &str) -> String {
         let x = if i % 2 == 0 { 32.0 } else { 196.0 };
         let value_y = if i < 2 { 102.0 } else { 160.0 };
         let color = if *accent { theme.accent } else { theme.ink };
+        s.push_str(&format!(
+            "  <g class=\"rise\" style=\"animation-delay:{}ms\">\n",
+            120 + i * 110
+        ));
         s.push_str(&text(x, value_y, 27.0, 650, color, "start", &format_number(*value)));
         s.push_str(&label_text(x, value_y + 20.0, theme.muted, label));
+        s.push_str("  </g>\n");
     }
 
     // Divider between columns
@@ -537,7 +564,7 @@ fn render_language_bar(stats: &Stats, theme: &Theme) -> String {
         "  <clipPath id=\"bar\"><rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" rx=\"5\"/></clipPath>\n"
     );
     s.push_str(&format!(
-        "  <g clip-path=\"url(#bar)\">\n    <rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" fill=\"{}\"/>\n",
+        "  <g clip-path=\"url(#bar)\">\n    <rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" fill=\"{}\"/>\n  </g>\n  <g clip-path=\"url(#bar)\" class=\"growx\" style=\"animation-delay:350ms\">\n",
         theme.track
     ));
     let mut cursor = x;
@@ -572,6 +599,10 @@ fn render_language_legend(stats: &Stats, theme: &Theme) -> String {
         let row_y = 134.0 + (i / 2) as f64 * 24.0;
         let pct = percentage(lang.bytes, stats.total_language_bytes);
         s.push_str(&format!(
+            "  <g class=\"rise\" style=\"animation-delay:{}ms\">\n",
+            500 + i * 90
+        ));
+        s.push_str(&format!(
             "  <circle cx=\"{:.0}\" cy=\"{:.0}\" r=\"4\" fill=\"{}\"/>\n",
             col_x + 4.0,
             row_y - 4.0,
@@ -595,6 +626,7 @@ fn render_language_legend(stats: &Stats, theme: &Theme) -> String {
             "end",
             &format_percentage(pct),
         ));
+        s.push_str("  </g>\n");
     }
     s
 }

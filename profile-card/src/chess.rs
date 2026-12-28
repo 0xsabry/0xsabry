@@ -3,7 +3,7 @@
 //! Black, updates `chess/state.json`, and re-renders the board SVGs.
 //! Move legality, SAN, and outcomes come from shakmaty.
 
-use crate::{escape_xml, label_text, repo_root, text, write_svg, Theme, FONT};
+use crate::{anim_style, escape_xml, label_text, repo_root, text, write_svg, Theme, FONT};
 use serde::{Deserialize, Serialize};
 use shakmaty::fen::Fen;
 use shakmaty::san::SanPlus;
@@ -364,6 +364,7 @@ pub(crate) fn render_board(state: &GameState, theme: &Theme, today: &str) -> Str
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"520\" viewBox=\"0 0 800 520\" role=\"img\" aria-label=\"Profile chess board\">\n  <title>Profile chess — the internet vs Rust</title>\n  <rect x=\"0.5\" y=\"0.5\" width=\"799\" height=\"519\" rx=\"12\" fill=\"{}\" stroke=\"{}\"/>\n",
         theme.bg, theme.border
     );
+    s.push_str(anim_style());
 
     // Board: 8x8 squares of 57px starting at (32, 32).
     let (ox, oy, sq) = (32.0, 32.0, 57.0);
@@ -387,7 +388,7 @@ pub(crate) fn render_board(state: &GameState, theme: &Theme, today: &str) -> Str
             ));
             if last_squares.contains(&(file, rank)) {
                 s.push_str(&format!(
-                    "  <rect x=\"{x:.0}\" y=\"{y:.0}\" width=\"{sq:.0}\" height=\"{sq:.0}\" fill=\"{}\" fill-opacity=\"0.35\"/>\n",
+                    "  <rect class=\"pulse\" x=\"{x:.0}\" y=\"{y:.0}\" width=\"{sq:.0}\" height=\"{sq:.0}\" fill=\"{}\" fill-opacity=\"0.35\"/>\n",
                     theme.accent
                 ));
             }
@@ -407,10 +408,21 @@ pub(crate) fn render_board(state: &GameState, theme: &Theme, today: &str) -> Str
                 } else {
                     ("#18181B", "#18181B")
                 };
+                // The piece that just moved slides in from its origin square.
+                let slide = if last_squares.len() == 2 && last_squares[1] == (file, rank) {
+                    let dx = (last_squares[0].0 as f64 - file as f64) * sq;
+                    let dy = (rank as f64 - last_squares[0].1 as f64) * sq;
+                    format!(
+                        "<animateTransform attributeName=\"transform\" type=\"translate\" values=\"{dx:.0} {dy:.0};{dx:.0} {dy:.0};0 0\" keyTimes=\"0;0.18;1\" dur=\"1.1s\" fill=\"freeze\"/>"
+                    )
+                } else {
+                    String::new()
+                };
                 s.push_str(&format!(
-                    "  <text x=\"{:.0}\" y=\"{:.0}\" font-family=\"'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif\" font-size=\"42\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"0.8\" paint-order=\"stroke\" text-anchor=\"middle\">{}</text>\n",
+                    "  <text x=\"{:.0}\" y=\"{:.0}\" font-family=\"'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif\" font-size=\"42\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"0.8\" paint-order=\"stroke\" text-anchor=\"middle\">{}{}</text>\n",
                     x + sq / 2.0,
                     y + sq / 2.0 + 15.0,
+                    slide,
                     glyph(piece.role, piece.color)
                 ));
             }
@@ -552,6 +564,15 @@ mod tests {
             assert!(svg.contains("♔") && svg.contains("♟"));
             assert!(svg.contains("Profile chess"));
         }
+    }
+
+    #[test]
+    fn last_move_piece_slides() {
+        let mut state = GameState::default();
+        apply_visitor_move(&mut state, "e2e4").unwrap();
+        let svg = render_board(&state, &Theme::light(), "2026-12-28");
+        assert!(svg.contains("animateTransform"));
+        assert!(svg.contains("prefers-reduced-motion"));
     }
 
     #[test]
