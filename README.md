@@ -8,6 +8,14 @@
   <sub>I build detection systems that turn raw telemetry into evidence — and evidence into decisions.</sub>
 </p>
 
+<!-- RUST-STATS:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+  <img alt="GitHub Stats" src="./assets/stats-light.svg" width="100%" />
+</picture>
+<!-- RUST-STATS:END -->
+
 ## 01 · Opening Transmission
 
 ```text
