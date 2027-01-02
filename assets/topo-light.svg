@@ -50,7 +50,6 @@
   <circle cx="754.3" cy="238.0" r="1.5" fill="#0F766E" fill-opacity="0.5"/>
   <circle cx="768.0" cy="96.3" r="1.7" fill="#0F766E" fill-opacity="0.5"/>
   <circle cx="768.0" cy="124.7" r="3.0" fill="#0F766E" fill-opacity="0.5"/>
-  <text x="56" y="256" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Jan</text>
   <text x="124" y="256" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Feb</text>
   <text x="179" y="256" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Mar</text>
   <text x="234" y="256" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#64748B" text-anchor="middle">Apr</text>
@@ -66,7 +65,7 @@
   <circle cx="740.6" cy="209.7" r="5" fill="none" stroke="#0F766E" stroke-width="1.5"><animate attributeName="r" values="5;15" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.8;0" dur="2.2s" repeatCount="indefinite"/></circle>
   <g class="rise" style="animation-delay:600ms">
   <line x1="32" y1="272" x2="768" y2="272" stroke="#E5E5E0"/>
-  <text x="32" y="289" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Generated in Rust • Last updated 2027-01-01 • 307 contributions</text>
+  <text x="32" y="289" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Generated in Rust • Last updated 2027-01-02 • 307 contributions</text>
   <text x="768" y="289" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="end">Peak 47 · 2026-12-18</text>
   </g>
 </svg>
